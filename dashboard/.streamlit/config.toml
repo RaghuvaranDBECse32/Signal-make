@@ -1,0 +1,10 @@
+[theme]
+primaryColor = "#1a56c8"
+
+[server]
+enableXsrfProtection = true
+enableCORS = true
+headless = true
+
+[browser]
+gatherUsageStats = false

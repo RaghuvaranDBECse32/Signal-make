@@ -1,0 +1,6 @@
+# Streamlit dashboard (deployable on Streamlit Community Cloud). Talks to the API over HTTP only.
+streamlit>=1.40,<2
+plotly>=5,<7
+pandas>=2.2,<4
+httpx>=0.27,<1
+Pillow>=10,<13

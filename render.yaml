@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: signal-2-0
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /backend/readyz
+    maxShutdownDelaySeconds: 60
+    envVars:
+      - key: SIGNAL_ENV
+        value: production
+      - key: SIGNAL_DATABASE_URL
+        value: sqlite:////app/var/signal.db
+      - key: SIGNAL_ALLOWED_ORIGINS
+        value: https://signal-2-0.onrender.com
+      - key: SIGNAL_TRUST_PROXY
+        value: "true"
+      - key: SIGNAL_ROOT_PATH
+        value: /backend
+      - key: SIGNAL_API_URL
+        value: http://127.0.0.1:8000
+      - key: BACKEND_URL
+        value: http://127.0.0.1:8000
+      - key: SIGNAL_WEB_URL
+        value: https://signal-2-0.onrender.com
+      - key: NEXT_PUBLIC_DASHBOARD_URL
+        value: /dashboard/
+      - key: GROQ_API_KEY
+        sync: false

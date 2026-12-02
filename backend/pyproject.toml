@@ -1,0 +1,47 @@
+[project]
+name = "signal-backend"
+version = "2.0.0"
+description = "Signal 2.0 shared backend (FastAPI + signal_core)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = ["S101", "E501", "E741", "B008", "S110"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B018", "E402", "E702", "E701"]
+"signal_core/synthetic.py" = ["S311"]  # demo data only, not security-sensitive
+"signal_core/http.py" = ["S311"]  # retry jitter, not security-sensitive
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]
+files = ["signal_core", "api"]
+# Relaxed from strict=true: tighten gradually (disallow_untyped_defs, warn_return_any) as errors are fixed.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not live' --strict-markers"
+markers = ["live: hits real store endpoints over the network (run with -m live)"]
+
+[tool.coverage.run]
+source = ["signal_core", "api"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "\\.\\.\\."]
+
+[tool.bandit]
+exclude_dirs = ["tests"]

@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      SIGNAL_ENV: development
+      SIGNAL_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:8501
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    volumes: [signal-data:/app/var]
+    ports: ['127.0.0.1:8000:8000']
+  dashboard:
+    build: ./dashboard
+    environment:
+      SIGNAL_API_URL: http://backend:8000
+      SIGNAL_WEB_URL: http://localhost:3000
+    ports: ['127.0.0.1:8501:8501']
+    depends_on: [backend]
+  web:
+    build:
+      context: ./web
+      args: { BACKEND_URL: 'http://backend:8000' }
+    environment:
+      BACKEND_URL: http://backend:8000
+      NEXT_PUBLIC_DASHBOARD_URL: http://localhost:8501
+    ports: ['127.0.0.1:3000:3000']
+    depends_on: [backend]
+volumes:
+  signal-data:

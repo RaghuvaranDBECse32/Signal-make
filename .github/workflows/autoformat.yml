@@ -1,0 +1,25 @@
+name: Auto-format (manual)
+# One-click fixer for people without local tools: Actions tab -> "Auto-format (manual)" -> Run workflow.
+# It applies `ruff check --fix`, `ruff format` and `prettier --write`, then commits the result to the same branch.
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install ruff
+      - run: cd backend && ruff check . --fix || true
+      - run: cd backend && ruff format .
+      - run: cd web && npm ci --no-audit --no-fund && npx prettier --write .
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "Nothing to format" || git commit -m "style: apply ruff and prettier formatting"
+          git push
