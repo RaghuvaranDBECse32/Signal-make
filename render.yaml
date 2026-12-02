@@ -6,7 +6,6 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /backend/readyz
-    maxShutdownDelaySeconds: 60
     envVars:
       - key: SIGNAL_ENV
         value: production
